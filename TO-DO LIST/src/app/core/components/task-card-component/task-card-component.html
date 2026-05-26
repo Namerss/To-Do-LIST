@@ -1,0 +1,24 @@
+<div class="my-auto flex items-center justify-between rounded-2xl bg-sky-50 px-5 py-3.5">
+  <input
+    class="mr-5 size-24"
+    type="checkbox"
+    [checked]="task.completed"
+    (change)="toggleTaskCompletion()"
+  />
+
+  <div class="flex-1">
+    <h3 class="text-[140%] font-bold text-gray-900">{{ task.title }}</h3>
+    <p class="overflow-hidden text-[15px] text-gray-500">{{ task.description }}</p>
+    <p class="font-sans text-gray-700">{{ task.createdAt | date:'mediumDate' }}</p>
+  </div>
+
+  <div>
+    <button
+      type="button"
+      class="ml-10 rounded-2xl bg-gray-950 px-3 text-[120%] text-sky-50"
+      (click)="deleteTask()"
+    >
+      Borrar
+    </button>
+  </div>
+</div>
